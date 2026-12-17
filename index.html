@@ -2,42 +2,57 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>採購追蹤儀表板</title>
-<link rel="stylesheet" href="assets/style.css?v=20261118e">
+<link rel="stylesheet" href="assets/style.css?v=20261217a">
 </head>
 <body>
+<a href="#main" class="skip">跳至主要內容</a>
 <header class="top">
-  <div class="top-inner">
-    <div class="brand">
-      <h1>採購追蹤儀表板</h1>
-      <p class="asof" id="asof">讀取資料中…</p>
-    </div>
+  <div class="wrap top-inner">
+    <a class="brand" href="#home" aria-label="採購追蹤儀表板首頁">
+      <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="currentColor"/>
+        <path d="m7 14 12 7v2L7 30zM33 14l-12 7v2l12 7z" fill="#ffffff"/>
+        <path d="M20 23V11M14 10h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="20" cy="22" r="4" fill="#7be6cd"/>
+      </svg>
+      <h1>採購追蹤</h1>
+    </a>
     <nav class="tabs" aria-label="主要分頁">
-      <a href="#home" data-view="home">今日行動</a>
-      <a href="#pool" data-view="pool">案件池</a>
-      <a href="#charts" data-view="charts">情報圖表</a>
+      <a href="#home" data-view="home" data-icon="home">今日行動</a>
+      <a href="#pool" data-view="pool" data-icon="stack">案件池</a>
+      <a href="#charts" data-view="charts" data-icon="chart">情報圖表</a>
     </nav>
+    <div class="actions">
+      <button type="button" class="finder" id="find" aria-label="搜尋案件" title="前往案件池搜尋" data-icon="search">搜尋案件<kbd>/</kbd></button>
+      <button type="button" class="icon-btn" id="theme" title="切換深淺色" aria-label="切換深淺色"></button>
+    </div>
   </div>
-  <div id="coverage" class="coverage" hidden>⚠ 本輪查核仍有缺口：部分來源未完成，數字可能偏少。</div>
 </header>
-
-<main id="main">
-  <p id="loadmsg" class="loadmsg">讀取資料中…</p>
-  <section id="view-home" class="view" hidden></section>
-  <section id="view-pool" class="view" hidden></section>
-  <section id="view-charts" class="view" hidden></section>
+<main id="main" tabindex="-1" class="wrap">
+  <p id="loadmsg" class="loadmsg" role="status">讀取採購資料中…</p>
+  <div id="overview" hidden>
+    <div class="view-title">
+      <h2 id="page-name">今日行動</h2>
+      <div class="asof"><span id="asof"></span><button class="icon-btn" id="reload" data-icon="refresh" title="重新讀取已發布資料" aria-label="重新讀取已發布資料"></button></div>
+    </div>
+    <div id="coverage" hidden></div>
+  </div>
+  <section id="view-home" class="view" aria-label="今日行動" hidden></section>
+  <section id="view-pool" class="view" aria-label="案件池" hidden></section>
+  <section id="view-charts" class="view" aria-label="情報圖表" hidden></section>
 </main>
-
-<footer class="site-foot">公開徵求、公開閱覽資料來源：行政院公共工程委員會，政府資料開放授權條款第 1 版</footer>
-
+<footer class="wrap site-foot">
+  <span>公開徵求、公開閱覽資料來自行政院公共工程委員會，依政府資料開放授權條款第 1 版提供。</span>
+  <span>臺北時間 · 倒數依裝置時鐘更新</span>
+</footer>
 <div id="overlay" class="overlay" hidden></div>
 <aside id="drawer" class="drawer" hidden aria-modal="true" role="dialog" aria-labelledby="drawer-title" tabindex="-1"></aside>
-
-<script src="assets/app.js?v=20261118e"></script>
+<script src="assets/app.js?v=20261217a"></script>
 </body>
 </html>
